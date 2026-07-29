@@ -3,20 +3,16 @@ Programación del modulo base ESP32-WROOM-32 con lenguaje Python [--> Sitio Ofic
 Repositorio con las practicas desarrolladas en la asignatura Microcontroladores de la Carrera Ingenieria Electronica <br />
 El IDE utilizado para la programación en lenguaje Python es __Thonny__ disponible de forma gratuita en su sitio oficial [ --> Click](https://thonny.org/) <br />
 El firmware para carga del interprete al __ESP32-WROOM__ lo encuentras en el siguiente enlace [ --> Click](https://micropython.org/download/ESP32_GENERIC/) <br />
-Para cargar el firmware al ESP32 puedes utilizar __esptool__ por linea de comandos, dejo mas detalles del uso [--> Click] (https://docs.espressif.com/projects/esptool/en/latest/esp32/), o utilizar directamente __Thonny__ a traves del menu "Tools->Option->Interpreter" (Recomendado).
-
+Para cargar el firmware al ESP32 puedes utilizar __esptool__ por linea de comandos, dejo mas detalles del uso [--> Click](https://docs.espressif.com/projects/esptool/en/latest/esp32/), o utilizar directamente __Thonny__ a traves del menu "Tools->Option->Interpreter" (Recomendado). <br />
 Cada carpeta del proyecto tiene el nombre precedido por el numero de actividad y en su estructura encontrara el programa principal con el nombre __main.py__ y archivos adicionales que contienen las funciones de forma local <br />
-Para instalar AVRDUDE en linux (Debian o Ubuntu) bastara con ejecutar el siguiente comando: __#apt-get install avrdude__ <br /> 
-En el caso de Windows debes seguir las instrucciones del archivo ZIP descargado, como alternativa existe tambien una herramienta con interfaz grafica llamada AVRDUDESS [-->Click](https://github.com/ZakKemble/AVRDUDESS) la cual no he utilizado ya que me siento a gusto con la linea de comandos de AVRDUDE, pero si no es lo tuyo, prueba esta alternativa y me comentas que tal esta. :) <br />
 
-
-## Configuracion del Proyecto Base
-En el siguiente enlace [--> Click](https://youtu.be/yIyk5peV_0U) dejo un video que muestra la instalacion de MPLABX + XC8 y la creacion de un proyecto base para el microcontrolador ATMega328. La implementacion de los circuitos en cada ejemplo, sera con una tarjeta UNO considerando el mapa de pines del esquema inferior, te recomiendo antes puedas mirar este video que explica como se realizan la configuracion de los registros especificos de este microcontrolador [--> Cick Aqui]  
+## Configuración ESP32 con el IDE
+En el siguiente enlace [--> Click](https://youtu.be/yIyk5peV_0U) dejo un video que muestra la preparación del __ESP32-WROOM__ para su programación con el IDE __Thonny__, la creación de un programa inicial y su implementación en circuito.
 <p align="center">
   <img src="/images/espdevkit.png"></img>
 </p> <br />
 
-Programa base __main.c__ que destella el LED interno de la placa UNO y se utilizara en todas las practicas de este repositorio.
+Programa base __main.py__ que destella un LED conectado al pin GPIO13.
 
 ```c
 #include <xc.h>
@@ -64,10 +60,9 @@ void setupMCU(void)
 }
 ```
 
-El siguiente enlace (http://pcz1.blogspot.com/2022/03/proteccion-de-la-memoria-atmega.html) a mi blog describo el uso de AVRDUDE para la carga del firmware a la tarjeta UNO. Si realmente quieres entrar a fondo con la programacion de este Microcontrolador te recomiendo que revisese los documentos del fabricante que son la mejor referencia de uso y resolucion de posibles errores (errdata). <br />
-Cada proyecto MPLABX es una carpeta con extension __.X__ que tiene el nombre precedido por el numero de actividad <br />
+La referencia rápida para la programación de nuestro ESP32 con Python se encuentra en este sitio [https://docs.micropython.org/en/latest/esp32/quickref.html], se vera en lo posible hacer uso de interrupciones y llamadas con temporizador.
 
-## Lista de practicas de programacion Placa UNO (ATMega328)
+## Lista de practicas de programación del ESP32
 ### - P01 - Destello de Luz Secuencial   [APPBASE]
   <p align="center">
   <img src="/images/ap1schm.png"></img> </p>
