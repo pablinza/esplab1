@@ -14,50 +14,13 @@ En el siguiente enlace [--> Click](https://youtu.be/yIyk5peV_0U) dejo un video q
 
 Programa base __main.py__ que destella un LED conectado al pin GPIO13.
 
-```c
-#include <xc.h>
-volatile uint8_t tickms;
-void taskLED(void);
-void setupMCU(void);
-void __interrupt(TIMER0_OVF_vect_num) t0_isr(void) //Interrupcion
-{
-    TCNT0 += 5; //Actualiza el contador
-    tickms = 1; //Activa bandera
-}
-int main(void) //Programa principal
-{
-    setupMCU(); //Configura el MCU
-    while(1)
-    {
-        if(tickms) //Cada 1ms
-        {
-            tickms = 0; //limpia bandera
-            taskLED(); //Destella LED
-        }
-    }
-    return 0;
-}
-void taskLED(void) //Ejecucion cada 1ms
-{
-    static uint16_t cnt = 0;
-    if(cnt++ > 999)
-    {
-        cnt = 0;
-        PORTB |= _BV(PB5); //Nivel alto en PB5
-    }
-    if(cnt == 100) PORTB &= ~_BV(PB5); //Nivel bajo en PB5
-}
-void setupMCU(void)
-{
-  DDRB |= _BV(PB5); //PB5 salida led 13(UNO) 
-  PORTB &= ~_BV(PB5);  //PB5 en nivel bajo
-  /* CONFIGURACION TIMER0 1MS Fosc=16MHz */
-  TCCR0A = 0x00; //Modo normal
-  TCCR0B = 0x03; //Ajuste Divisor CS=1:64 
-  TCNT0 = 5; //TCNT0=255-(0.001*Fosc/64)=05
-  TIMSK0 |= _BV(TOIE0); //Activa interrupcion del T0
-  SREG = _BV(SREG_I);   //Habilitador Global de interrupcion  
-}
+```python
+from machine import Pin
+from time import sleep
+led = Pin(13, Pin.OUT) #Pin GPIO13 como salida
+while True:
+    led.toggle() #Cambio de nivel logico 
+    sleep(1)  #Espera de 1.0 segundos
 ```
 
 La referencia rápida para la programación de nuestro ESP32 con Python se encuentra en este sitio [https://docs.micropython.org/en/latest/esp32/quickref.html], se vera en lo posible hacer uso de interrupciones y llamadas con temporizador.
