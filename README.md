@@ -26,11 +26,11 @@ while True:
 La referencia rápida para la programación de nuestro ESP32 con Python se encuentra en este sitio [https://docs.micropython.org/en/latest/esp32/quickref.html], se vera en lo posible hacer uso de interrupciones y llamadas con temporizador.
 
 ## Lista de practicas de programación del ESP32
-### - P01 - Destello de Luz Secuencial   [APPBASE]
+### - P01 - Lectura y control de pines Digitales [AP01BASE]
   <p align="center">
   <img src="/images/ap1schm.png"></img> </p>
 
-El programa destella los leds conectados al __MCU__ con frecuencia y ciclo de trabajo diferente, donde se utiliza la interrupcion del temporizador T0 de 8-bit configurado a 1ms. La rutina de interrupcion ISR para el temporizador activa la bandera __[tickms]__ que servira para la ejecucion concurrente de dos tareas dentro del bucle __while__ del programa principal. Se muestra un video que resume la implementacion de este ejercicio -> (https://youtu.be/NJdLbTnSewY)
+El programa destella dos leds conectados al los pines GPIO13 y GPIO12 con frecuencia y ciclo de trabajo diferente, además realiza la lectura de un pulsador presente en el pin GPIO12 del __ESP32__. Todo se lleva a cabo desde un bucle principal __loop__ que se ejecuta utilizando el temporizador T0 a intervalos de 1ms, desde este bucle se llama de manera concurrente las tareas que controlan cada unos de los pines utilizando. Se muestra un video que resume la implementación de este ejercicio -> (https://youtu.be/NJdLbTnSewY)
 
 ### - P02 - Control de Trafico Vehicular [APTRAFFIC]
 <p align="center">
