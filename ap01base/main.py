@@ -1,0 +1,56 @@
+from machine import Pin
+from machine import Timer
+led1 = Pin(13, Pin.OUT)	#Salida GPIO13
+led2 = Pin(12, Pin.OUT)	#Salida GPIO12
+but1 = Pin(14, Pin.IN, Pin.PULL_UP) #Entrada GPIO14 con Pull-up
+tickms = Timer(0)		#Configura el Temporizador 0
+tickms.init(period=1, mode=Timer.PERIODIC, callback=lambda t:loop())
+cnt1 = cnt2 = cnt3 = 0 #Inicializa contadores
+LED_OFF = 0	#Define el primer estado como LED_OFF
+LED_ON  = 1	#Define el primer estado como LED_ON
+state  = LED_OFF #Estado inicial de la FSM
+
+def loop():		#Bucle principal con periodo de 1ms activado por tickms 
+    tarea1()	#Primera tarea
+    tarea2()	#Segunda tarea
+    tarea3()	#Tercera tarea
+    
+def tarea1(): #Destello led1 1Hz a 20% del ciclo activo
+    global cnt1
+    cnt1 += 1
+    if cnt1 > 999:
+        cnt1 = 0
+        led1.on()
+    if cnt1 == 200:
+        led1.off()
+
+def tarea2(): #Destello led2 4Hz a 10% del ciclo activo
+    global cnt2
+    cnt2 += 1
+    if cnt2 > 249:
+        cnt2 = 0
+        led2.on()
+    if cnt2 == 100:
+        led2.off()
+        
+def tarea3(): #Lectura del pulsador but1 para control de salida
+    global cnt3, state
+    value = but1.value()
+    if state == LED_OFF:
+        if value == 0:
+            cnt3 += 1
+            if cnt3 > 200: #Tiempo requerido 200ms
+                cnt3 = 0
+                print("Encendido\r\n")
+                state = LED_ON
+        else:
+            cnt3 = 0
+    elif state == LED_ON:
+        if value == 0:
+            cnt3 += 1;
+            if cnt3 > 200: #Tiempo requerido 200ms
+                cnt3 = 0
+                print("Apagado\r\n")
+                state = LED_OFF
+        else:
+            cnt3 = 0    
