@@ -28,13 +28,13 @@ La referencia rápida para la programación de nuestro ESP32 con Python se encue
 ## Lista de practicas de programación del ESP32
 ### - P01 - Lectura y control de pines Digitales [AP01BASE]
   <p align="center">
-  <img src="/images/ap1schm.png"></img> </p>
+  <img src="/images/ap01base.png"></img> </p>
 
 El programa destella dos leds conectados al los pines GPIO13 y GPIO12 con frecuencia y ciclo de trabajo diferente, además realiza la lectura de un pulsador presente en el pin GPIO12 del __ESP32__. Todo se lleva a cabo desde un bucle principal __loop__ que se ejecuta utilizando el temporizador T0 a intervalos de 1ms, desde este bucle se llama de manera concurrente las tareas que controlan cada unos de los pines utilizando. Se muestra un video que resume la implementación de este ejercicio -> (https://youtu.be/NJdLbTnSewY)
 
 ### - P02 - Control de Trafico Vehicular [APTRAFFIC]
 <p align="center">
-  <img src="/images/ap2schm.png"></img> </p>
+  <img src="/images/ap02base.png"></img> </p>
 
 El programa muestra un ejemplo de como implementar un controlador de trafico para dos fases (interseccion de calles), utilizando la interrupcion del temporizador __T0__ como base de tiempo para la ejecucion concurrente de tareas en el programa principal. Ademas se adiciona una entrada de alerta __SW1__ que se activa en caso de falla ocasionando que el controlador ingrese en modo de mantenimiento. En el modo mantenimiento las luces amarillas destellaran de manera intermitente. Se muestra un video que resume la implementacion de este ejercicio -> (https://youtu.be/Jv13aEqfWio)
 
