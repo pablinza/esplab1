@@ -30,13 +30,13 @@ La referencia rápida para la programación de nuestro ESP32 con Python se encue
   <p align="center">
   <img src="/images/ap01base.png"></img> </p>
 
-El programa destella dos leds conectados al los pines GPIO13 y GPIO12 con frecuencia y ciclo de trabajo diferente, además realiza la lectura de un pulsador presente en el pin GPIO12 del __ESP32__. Todo se lleva a cabo desde un bucle principal __loop__ que se ejecuta utilizando el temporizador T0 a intervalos de 1ms, desde este bucle se llama de manera concurrente las tareas que controlan cada unos de los pines utilizando. Se muestra un video que resume la implementación de este ejercicio -> (https://youtu.be/NJdLbTnSewY)
+El programa destella dos leds conectados al los pines GPIO13 y GPIO12 con frecuencia y ciclo de trabajo diferente, además realiza la lectura de un pulsador presente en el pin GPIO12 del __ESP32__. Todo se lleva a cabo desde un bucle principal __loop__ que se ejecuta utilizando el temporizador T0 a intervalos de 1ms, desde este bucle se llama de manera concurrente las tareas que controlan cada unos de los pines utilizando. En el caso de la lectura de pulsador __but1__ se implementa una maquina de estado estado finito (_FSM_) como filtro anti-rebote (debounce) considerando un tiempo mínimo de 200ms para confirmación del estado ON/OFF. Se muestra un video que resume la implementación de este ejercicio -> (https://youtu.be/NJdLbTnSewY)
 
 ### - P02 - Lectura y Control Pines ADC [AP02BASE]
 <p align="center">
   <img src="/images/ap02base.png"></img> </p>
 
-El programa muestra un ejemplo de como implementar un controlador de trafico para dos fases (interseccion de calles), utilizando la interrupcion del temporizador __T0__ como base de tiempo para la ejecucion concurrente de tareas en el programa principal. Ademas se adiciona una entrada de alerta __SW1__ que se activa en caso de falla ocasionando que el controlador ingrese en modo de mantenimiento. En el modo mantenimiento las luces amarillas destellaran de manera intermitente. Se muestra un video que resume la implementacion de este ejercicio -> (https://youtu.be/Jv13aEqfWio)
+El programa muestra como realizar la lectura de dos entradas analógicas utilizando un joystick KY-012 conectado a los canales CH4 y CH5 del modulo ADC1, también se muestra como utilizar las salidas digitales 14 y 12 en modo PWM para el control de brillo en los LEDS. Adicional se realiza la lectura del pulsador central del joystick en el pin 25 utilizando interrupciones externa. La estructura del programa mantiene el principio de concurrencia de tareas, siendo la base de tiempo un milisegundo para la el bucle principal __loop__. Se muestra un vídeo que resume la implementación de este ejercicio -> (https://youtu.be/Jv13aEqfWio)
 
  <br />
 Autor: Pablo Zarate, puedes contactarme a pablinza@me.com / pablinzte@gmail.com.  <br />
