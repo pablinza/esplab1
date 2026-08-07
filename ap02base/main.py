@@ -37,7 +37,6 @@ def tarea1(): #Destello led1 1Hz a 20% del ciclo activo
     if cnt1 == 200:
         led1.off()
 
-
 def tarea2():  #Lectura ADC canal 4 y 5
     global cnt2, state, adcval1, adcval2
     cnt2 += 1
