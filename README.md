@@ -38,6 +38,12 @@ El programa destella dos leds conectados al los pines GPIO13 y GPIO12 con frecue
 
 El programa muestra como realizar la lectura de dos entradas analógicas utilizando un joystick KY-012 conectado a los pines __32__( canal xAD4) y __33__(canal yAD5) del modulo ADC1, también se muestra como utilizar las salidas en los pines __12__(led2) y __14__(led3) en modo ___PWM__ para el control de brillo. Adicionalmente se realiza la lectura del pulsador central del joystick conectado al pin __25__ utilizando una interrupciones externa. La estructura del programa mantiene el principio de concurrencia de tareas, siendo la base de tiempo 1ms como intervalo de llamada al bucle principal __loop__. Se muestra un vídeo que resume la implementación de este ejercicio -> (https://youtu.be/Jv13aEqfWio)
 
+### - P03 - Conectividad Wi-Fi con acceso WebREPL [AP03WIFIREPL] ***En Desarrollo**
+<p align="center">
+  <img src="/images/ap02base.png"></img> </p>
+
+El ejercicio de este programa muestra como conectar el __ESP32__ a una red __Wi-Fi__ con SSID y contraseña conocida, adicionalmente estableceremos el acceso remoto a la tarjeta mediante la red inalámbrica establecida. Para verificar la conectividad ejecutaremos algunas instrucciones en el interprete.
+
  <br />
 Autor: Pablo Zarate, puedes contactarme a pablinza@me.com / pablinzte@gmail.com.  <br />
 Visita mi Blog  [Blog de Contenidos](https://pablinza.blogspot.com/). <br />
