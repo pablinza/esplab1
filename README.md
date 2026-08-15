@@ -39,9 +39,13 @@ El programa destella dos leds conectados al los pines GPIO13 y GPIO12 con frecue
 El programa muestra como realizar la lectura de dos entradas analógicas utilizando un joystick KY-012 conectado a los pines __32__( canal xAD4) y __33__(canal yAD5) del modulo ADC1, también se muestra como utilizar las salidas en los pines __12__(led2) y __14__(led3) en modo ___PWM__ para el control de brillo. Adicionalmente se realiza la lectura del pulsador central del joystick conectado al pin __25__ utilizando una interrupciones externa. La estructura del programa mantiene el principio de concurrencia de tareas, siendo la base de tiempo 1ms como intervalo de llamada al bucle principal __loop__. Se muestra un vídeo que resume la implementación de este ejercicio -> (https://youtu.be/Jv13aEqfWio)
 
 ### - P03 - Difusión de datos UDP por Wi-Fi [AP03WIFIUDP] ***En Desarrollo**
-
+<p align="center">
+  <img src="/images/ap03base.png"></img> </p>
+  
 El ejercicio de este programa muestra como conectar el __ESP32__ a una red __Wi-Fi__ con SSID y contraseña conocida, adicionalmente se realizara la lectura de temperatura/humedad relativa del sensor DHT11, lectura de temperatura interna del ESP32 para notificar a intervalos de 5 segundos la difusión mediante el protocolo UDP (User Datagram Protocol). Con el ordenador conectado a la misma red Wi-Fi, utilizare la herramienta __tcpdump__ para escucha del puerto UDP y recibir los datos emitidos por el ESP32 
 ### - P04 - Control IO con HTTP mini-servidor WEB [AP04WIFIWEB] ***En Desarrollo**
+<p align="center">
+  <img src="/images/ap04base.png"></img> </p>
 
 ### - P05 - Control IO con MQTT y agente Móvil [AP05WIFIMQTT] ***En Desarrollo**
 
