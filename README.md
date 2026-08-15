@@ -41,9 +41,9 @@ El programa muestra como realizar la lectura de dos entradas analógicas utiliza
 ### - P03 - Difusión de datos UDP por Wi-Fi [AP03WIFIUDP] ***En Desarrollo**
 
 El ejercicio de este programa muestra como conectar el __ESP32__ a una red __Wi-Fi__ con SSID y contraseña conocida, adicionalmente se realizara la lectura de temperatura/humedad relativa del sensor DHT11, lectura de temperatura interna del ESP32 para notificar a intervalos de 5 segundos la difusión mediante el protocolo UDP (User Datagram Protocol). Con el ordenador conectado a la misma red Wi-Fi, utilizare la herramienta __tcpdump__ para escucha del puerto UDP y recibir los datos emitidos por el ESP32 
-### - P04 - Control IO con HTTP mini-servidor WEB [AP03WIFIWEB] ***En Desarrollo**
+### - P04 - Control IO con HTTP mini-servidor WEB [AP04WIFIWEB] ***En Desarrollo**
 
-### - P05 - Control IO con MQTT y agente Móvil [AP03WIFIMQTT] ***En Desarrollo**
+### - P05 - Control IO con MQTT y agente Móvil [AP05WIFIMQTT] ***En Desarrollo**
 
  <br />
 Autor: Pablo Zarate, puedes contactarme a pablinza@me.com / pablinzte@gmail.com.  <br />
