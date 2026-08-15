@@ -1,13 +1,13 @@
 # ESPLAB1 pablinza@me.com
 Programación del modulo base ESP32-WROOM-32 con lenguaje Python [--> Sitio Oficial](https://micropython.org) <br />
-Repositorio con las practicas desarrolladas en la asignatura Microcontroladores de la Carrera Ingenieria Electronica <br />
+Repositorio con las practicas desarrolladas en la asignatura Microcontroladores de la Carrera Ingeniería Electrónica <br />
 El IDE utilizado para la programación en lenguaje Python es __Thonny__ disponible de forma gratuita en su sitio oficial [ --> Click](https://thonny.org/) <br />, también puedes posible utilizar __Visual Code__ con alguna de las extensiones disponible como ser Micropico o Pymakr.
 El firmware para carga del interprete al __ESP32-WROOM__ lo encuentras en el siguiente enlace [ --> Click](https://micropython.org/download/ESP32_GENERIC/) <br />
-Para cargar el firmware al ESP32 puedes utilizar __esptool__ por linea de comandos, dejo mas detalles del uso [--> Click](https://docs.espressif.com/projects/esptool/en/latest/esp32/), o utilizar directamente __Thonny__ a traves del menu "Tools->Option->Interpreter" (Recomendado). <br />
+Para cargar el firmware al ESP32 puedes utilizar __esptool__ por linea de comandos, dejo mas detalles del uso [--> Click](https://docs.espressif.com/projects/esptool/en/latest/esp32/), o utilizar directamente __Thonny__ a través del menú "Tools->Option->Interpreter" (Recomendado). <br />
 Cada carpeta del proyecto tiene el nombre precedido por el numero de actividad y en su estructura encontrara el programa principal con el nombre __main.py__ y archivos adicionales que contienen las funciones de forma local <br />
 
 ## Configuración ESP32 con el IDE
-En el siguiente enlace [--> Click](https://youtu.be/yIyk5peV_0U) dejo un video que muestra la preparación del __ESP32-WROOM__ para su programación con el IDE __Thonny__, la creación de un programa inicial y su implementación en circuito.
+En el siguiente enlace [--> Click](https://youtu.be/wHSbDzvcbXE) dejo un vídeo que muestra la preparación del __ESP32-WROOM__ para su programación con el IDE __Thonny__, la creación de un programa inicial y su implementación en circuito.
 <p align="center">
   <img src="/images/espdevkit.png"></img>
 </p> <br />
