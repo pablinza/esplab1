@@ -30,7 +30,7 @@ La referencia rápida para la programación de nuestro ESP32 con Python se encue
   <p align="center">
   <img src="/images/ap01base.png"></img> </p>
 
-El programa destella dos leds conectados al los pines GPIO13 y GPIO12 con frecuencia y ciclo de trabajo diferente, además realiza la lectura de un pulsador presente en el pin GPIO12 del __ESP32__. Todo se lleva a cabo desde un bucle principal __loop__ que se ejecuta utilizando el temporizador T0 a intervalos de 1ms, desde este bucle se llama de manera concurrente las tareas que controlan cada unos de los pines utilizando. En el caso de la lectura de pulsador __but1__ se implementa una maquina de estado estado finito (_FSM_) como filtro anti-rebote (debounce) considerando un tiempo mínimo de 200ms para confirmación del estado ON/OFF. Se muestra un video que resume la implementación de este ejercicio -> (https://youtu.be/NJdLbTnSewY)
+El programa destella dos leds conectados al los pines GPIO13 y GPIO14 con frecuencia y ciclo de trabajo diferentes, además realiza la lectura de un pulsador presente en el pin GPIO25 del __ESP32__. Todo se lleva a cabo desde un bucle principal __loop__ que se ejecuta utilizando el temporizador T0 a intervalos de 1ms, desde este bucle se llama de manera concurrente las tareas que controlan cada unos de los pines utilizando. En el caso de la lectura de pulsador __but1__ se implementa una maquina de estado estado finito (_FSM_) como filtro anti-rebote (debounce) considerando un tiempo mínimo de 200ms para confirmación del estado OPEN/CLOSE del pulsador. Se muestra un video que resume la implementación de este ejercicio -> (https://youtu.be/NJdLbTnSewY)
 
 ### - P02 - Lectura y Control Pines ADC [AP02BASE]
 <p align="center">
