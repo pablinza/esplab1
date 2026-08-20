@@ -35,22 +35,21 @@ def tarea2(): #Destello led2 4Hz a 20% del ciclo activo
         
 def tarea3(): #Lectura del pulsador but1 para control de salida
     global cnt3, state
-    value = but1.value()
+    value = but1.value() #Lectura del pulsador
     if state == BUT_OPEN: #Pulsador Abierto
-        if value == 0:
+        if value == 0: #Si pulsador esta presionado
             cnt3 += 1
             if cnt3 > 200: #Tiempo requerido 200ms
                 cnt3 = 0
-                print("CERRADO\r\n")
+                print("PRESIONADO\r\n")
                 state = BUT_CLOSE
         else:
             cnt3 = 0
     elif state == BUT_CLOSE: #Pulsador Cerrado
-        if value == 0:
+        if value == 1: #Si pulsador esta liberado
             cnt3 += 1;
             if cnt3 > 200: #Tiempo requerido 200ms
                 cnt3 = 0
-                print("ABIERTO\r\n")
                 state = BUT_OPEN
         else:
-            cnt3 = 0    
+            cnt3 = 0 
