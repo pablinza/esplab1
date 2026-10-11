@@ -44,14 +44,14 @@ El programa muestra como realizar la lectura de dos entradas analógicas utiliza
   
 El ejercicio de este programa muestra como conectar el __ESP32__ a una red __Wi-Fi__ con SSID y contraseña conocida, adicionalmente se realizara la lectura de temperatura/humedad relativa del sensor DHT11, lectura de temperatura interna del ESP32 para notificar a intervalos de 5 segundos la difusión mediante el protocolo UDP (User Datagram Protocol). Con el ordenador conectado a la misma red Wi-Fi, utilizare la herramienta __tcpdump__ para escucha del puerto UDP y 
 recibir los datos emitidos por el ESP32 
-### - P05 - Control IO con MQTT y agente Móvil [AP05WIFIMQTT] ***En Desarrollo**
+### - P04 - Control IO con MQTT y agente Móvil [AP05WIFIMQTT] ***En Desarrollo**
 <p align="center">
   <img src="/images/ap04base.png"></img> </p>
   
 Esta variando del ejemplo anterior adiciona al circuito un pulsador conectado al pin __33__(but1), en este caso se utilizara el protocolo MQTT para conectar a un servidor __broker__ de prueba __"test.mosquito.org"__ para publicar en un tópico "esp32/tem" "esp32/hum" y "esp32/but" los valores del sensor DHT11 y estado del pulsador (but1). Adicional se establecerá la suscripción al tópico "esp32/led" para determinar el estado de la luz(led2). 
 Se utilizara la aplicación móvil __IoT On-Off__ para crear una interfaz gráfica que visualice los datos del ESP32.  
  <br />
-### - P04 - Control IO con HTTP mini-servidor WEB [AP04WIFIWEB] ***En Desarrollo**
+### - P05 - Control IO con HTTP mini-servidor WEB [AP05WIFIWEB] ***En Desarrollo**
 <p align="center">
   <img src="/images/ap04base.png"></img> </p>
  
