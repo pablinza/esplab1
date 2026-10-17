@@ -36,13 +36,15 @@ El programa destella dos leds conectados al los pines GPIO13 y GPIO14 con frecue
 <p align="center">
   <img src="/images/ap02base.png"></img> </p>
 
-El programa muestra como realizar la lectura de dos entradas analógicas utilizando un joystick analogico conectado a los pines __32__( canal xAD4) y __33__(canal yAD5) del modulo ADC1, también se muestra como utilizar los pines __14__(led2) y __27__(led3) como salidas ___PWM__ para controlar el brillo. Adicionalmente se realiza la lectura del pulsador central del joystick conectado al pin __25__ utilizando una interrupciones externa. La estructura del programa mantiene el principio de concurrencia de tareas, siendo la base de tiempo 1ms como intervalo de llamada al bucle principal __loop__. Se muestra un vídeo que resume la implementación de este ejercicio -> (https://youtu.be/Jv13aEqfWio)
+El programa muestra como realizar la lectura de dos entradas analógicas utilizando un joystick analógico conectado a los pines __32__( canal xAD4) y __33__(canal yAD5) del modulo ADC1, también se muestra como utilizar los pines __14__(led2) y __27__(led3) como salidas ___PWM__ para controlar el brillo. Adicionalmente se realiza la lectura del pulsador central del joystick conectado al pin __25__ utilizando una interrupciones externa. La estructura del programa mantiene el principio de concurrencia de tareas, siendo la base de tiempo 1ms como intervalo de llamada al bucle principal __loop__. Se muestra un vídeo que resume la implementación de este ejercicio -> (https://youtu.be/Jv13aEqfWio)
 
 ### - P03 - Difusión de datos UDP por Wi-Fi [AP03WIFIUDP] ***En Desarrollo**
 <p align="center">
   <img src="/images/ap03base.png"></img> </p>
   
-El ejercicio de este programa muestra como conectar nuestro __ESP32__ a una red __Wi-Fi__ con SSID y contraseña conocida, Una vez establecida la conexión el programa realizara la lectura de temperatura y humedad desde un sensor DHT11, el cual esta conectado al pin __33__(DIO). Este sensor utiliza una variante del protocolo 1-Wire y su implementacion sera sencilla gracias a la libreria xxxxx. El programa emitirá un mensaje con los valores del sensor en intervalos de 5 segundos mediante la difusión en la red Wi-Fi con el protocolo UDP (User Datagram Protocol). Para verificar y recibir el mensaje utilizaremos en el ordenador una aplicacion que nos permita monitorear los datos UDP de nuestra red local. Algunas herramientas para escuchar datos UDP puede ser __tcpdump__ o __Packet Sender__ que son gratuitas.
+El ejercicio de este programa muestra como conectar nuestro __ESP32__ a una red __Wi-Fi__ con SSID y contraseña conocida, Una vez establecida la conexión el programa realizara la lectura de temperatura y humedad desde un sensor DHT11, el cual esta conectado al pin __32__(DIO). Este sensor utiliza una variante del protocolo 1-Wire y su implementación sera sencilla gracias a la librería __dht__. El programa emitirá un mensaje con los valores del sensor en intervalos de 5 segundos mediante la difusión en la red Wi-Fi con el protocolo UDP (User Datagram Protocol). Para verificar y recibir el mensaje utilizaremos en el ordenador una aplicación que nos permita monitorizar los datos de nuestra red local. Algunas herramientas para escuchar datos UDP puede ser __tcpdump__ o __Packet Sender__ que son gratuitas.
+ <br />
+ 
 ### - P04 - Control IO con MQTT y agente Móvil [AP05WIFIMQTT] ***En Desarrollo**
 <p align="center">
   <img src="/images/ap04base.png"></img> </p>
