@@ -32,7 +32,7 @@ def tarea2(): #Controla la conexion a la red WIFI
     global net_sta, cnt2, net
     if net_sta == NET_INIT:#Estado para conectar a la red Wi-Fi
         if not net.isconnected():
-            net.connect("BLINZAR", "defkor98") #Conecta a la red Wi-Fi
+            net.connect("MIWIFI", "xxxx1234") #Conecta a la red Wi-Fi
         net_sta = NET_CONN
     elif net_sta == NET_CONN: #Estado para confirmar Conexion Wi-Fi
         if net.isconnected(): #Verifica si esta conectado 
