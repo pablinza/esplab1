@@ -1,4 +1,4 @@
-import machine, network, dht, network, esp32, usocket
+import machine, dht, network, esp32, usocket
 led1 = machine.Pin(13, machine.Pin.OUT)	#Salida GPIO13
 led2 = machine.Pin(14, machine.Pin.OUT)	#Salida GPIO14
 sen1 = dht.DHT11(machine.Pin(32)) #Entrada del sensor requiere pull-up 10k
