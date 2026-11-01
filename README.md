@@ -36,7 +36,7 @@ El programa destella dos leds conectados al los pines GPIO13 y GPIO14 con frecue
 <p align="center">
   <img src="/images/ap02base.png"></img> </p>
 
-El programa muestra como realizar la lectura de dos entradas analógicas utilizando un joystick analógico conectado a los pines __32__( canal xAD4) y __33__(canal yAD5) del modulo ADC1, también se muestra como utilizar los pines __14__(led2) y __27__(led3) como salidas ___PWM__ para controlar el brillo. Adicionalmente se realiza la lectura del pulsador central del joystick conectado al pin __25__ utilizando una interrupciones externa. La estructura del programa mantiene el principio de concurrencia de tareas, siendo la base de tiempo 1ms como intervalo de llamada al bucle principal __loop__. Se muestra un vídeo que resume la implementación de este ejercicio -> (https://youtu.be/Jv13aEqfWio)
+El programa muestra como realizar la lectura de dos entradas analógicas utilizando un joystick analógico conectado a los pines __32__( canal xAD4) y __33__(canal yAD5) del modulo ADC1, también se muestra como utilizar los pines __14__(led2) y __27__(led3) como salidas ___PWM__ para controlar el brillo. Adicionalmente se realiza la lectura del pulsador central del joystick conectado al pin __25__ utilizando una interrupciones externa. La estructura del programa mantiene el principio de concurrencia de tareas, siendo la base de tiempo 1ms como intervalo de llamada al bucle principal __loop__. Se muestra un vídeo que resume la implementación de este ejercicio -> (https://youtu.be/qvsrCKNLLLE)
 
 ### - P03 - Difusión de datos UDP por Wi-Fi [AP03WIFIUDP]
 <p align="center">
