@@ -2,8 +2,8 @@ from machine import Pin, Timer, PWM, ADC
 tickms = Timer(0)
 tickms.init(period=1, mode=Timer.PERIODIC, callback=lambda t:loop())
 led1 = Pin(13, Pin.OUT)					#Salida GPIO13
-led2 = PWM(Pin(12),freq=500,duty=1023)	#Salida PWM GPIO12
-led3 = PWM(Pin(14),freq=500,duty=1023)	#Salida PWM GPIO14
+led2 = PWM(Pin(14),freq=500,duty=1023)	#Salida PWM GPIO12
+led3 = PWM(Pin(27),freq=500,duty=1023)	#Salida PWM GPIO14
 but1 = Pin(25, Pin.IN, Pin.PULL_UP) 	#Entrada GPIO25 con Pull-up
 butok = 0 #Variable de indicacion (Bandera) de evento 
 def Event1(pin): #Servicio de interrupcion en el pulsador
