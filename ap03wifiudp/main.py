@@ -1,64 +1,85 @@
-from machine import Pin, Timer, PWM, ADC
-tickms = Timer(0)
-tickms.init(period=1, mode=Timer.PERIODIC, callback=lambda t:loop())
-led1 = Pin(13, Pin.OUT)					#Salida GPIO13
-led2 = PWM(Pin(14),freq=500,duty=1023)	#Salida PWM GPIO12
-led3 = PWM(Pin(27),freq=500,duty=1023)	#Salida PWM GPIO14
-but1 = Pin(25, Pin.IN, Pin.PULL_UP) 	#Entrada GPIO25 con Pull-up
-butok = 0 #Variable de indicacion (Bandera) de evento 
-def Event1(pin): #Servicio de interrupcion en el pulsador
-     global butok
-     butok = 1	#Activa bandera del evento
-but1.irq(trigger=Pin.IRQ_FALLING, handler=Event1) #Interrupcion externa
-
-adc1 = ADC(Pin(32),atten=ADC.ATTN_11DB) #Configura entrada CH4 del ADC1
-adc1.width(10)	#Resolucion 10-bit con entrada atenuada a 11db (28% VDD) 
-adc2 = ADC(Pin(33),atten=ADC.ATTN_11DB) #Configura entrada CH4 del ADC1
-adc2.width(10)
-cnt1 = cnt2 = 0 		#Inicializa contadores
-adcval1 = adcval2 = 0	#Variables para resultados ADC
-AD_READ1 = 0	#Primer estado lectura CH4
-AD_READ2  = 1	#Segundo estado lectura CH5
-AD_PWM = 2		#Tercer estdo para control PWM
-AD_WAIT	= 3		#Cuarto estado de espera
-state  = AD_WAIT #Estado inicial de la FSM
-
+import machine, dht, network, esp32, usocket
+led1 = machine.Pin(13, machine.Pin.OUT)	#Salida GPIO13
+led2 = machine.Pin(14, machine.Pin.OUT)	#Salida GPIO14
+sen1 = dht.DHT11(machine.Pin(32)) #Entrada del sensor requiere pull-up 10k
+tickms = machine.Timer(0)	#Configura el Temporizador 0
+tickms.init(period=1, mode=machine.Timer.PERIODIC, callback=lambda t:loop())
+net = network.WLAN(network.STA_IF) #Crea la interfaz Wi-Fi en modo estacion
+net.active(True) #Activa la intefaz (antena de red)
+NET_INIT = 0 
+NET_CONN = 1
+NET_READY = 2
+NET_DISC = 3
+net_sta = udp_sta = 0 #Variables de estado MEF
+cnt1 = cnt2 = cnt3 = cnt4 = 0 #Inicializa contadores
+tval = hval = 0 #Datos de medicion
 def loop():		#Bucle principal con periodo de 1ms activado por tickms 
-    tarea1()	#Primera tarea
-    tarea2()	#Lectura ADC y control PWM
-    tarea3()	#Atencion evento but1
-        
+    tarea1()	#Destellar LED
+    tarea2()	#Establece la conexion a RED
+    tarea3()	#Captura y Envia Mensaje
+    tarea4()	#Enviar mensaje UDP cada 5 segundos
+    
 def tarea1(): #Destello led1 1Hz a 20% del ciclo activo
     global cnt1
     cnt1 += 1
-    if cnt1 > 999:
+    if cnt1 > 999: #100%
         cnt1 = 0
         led1.on()
-    if cnt1 == 200:
+    if cnt1 == 200:#20%
         led1.off()
 
-def tarea2():  #Lectura ADC canal 4 y 5
-    global cnt2, state, adcval1, adcval2
-    cnt2 += 1
-    if state == AD_READ1:#Lectura CH4
-        adcval1 = adc1.read()
-        state = AD_READ2    
-    elif state == AD_READ2:#Lectura CH5
-        adcval2 = adc2.read()
-        state = AD_PWM
-    elif state == AD_PWM: #Control PWM
-        led2.duty(adcval1); 
-        led3.duty(adcval2);
-        state = AD_WAIT
-    elif state == AD_WAIT: #Espera entre lectura
-        if cnt2 >= 249:
-            cnt2 = 0
-            state = AD_READ1
+def tarea2(): #Controla la conexion a la red WIFI
+    global net_sta, cnt2, net
+    if net_sta == NET_INIT:#Estado para conectar a la red Wi-Fi
+        if not net.isconnected():
+            net.connect("MIWIFI", "xxx1234") #Conecta a la red Wi-Fi
+        net_sta = NET_CONN
+    elif net_sta == NET_CONN: #Estado para confirmar Conexion Wi-Fi
+        if net.isconnected(): #Verifica si esta conectado 
+            print("config:", net.ipconfig("addr4"))
+            led2.on() #Activar led2 
+            net_sta = NET_READY
+    elif net_sta == NET_READY: #Estado para Verificar conexion Wi-Fi
+        if net.status() != network.STAT_GOT_IP:
+            led2.off() #Apagar led2
+            net.disconnect()
+            net_sta = NET_DISC
+    elif net_sta == NET_DISC: #Estado de espera 5 seg por perdida Wi-Fi
+            cnt2 = cnt2 + 1
+            if cnt2 > 4999:
+                cnt2 = 0
+                net_sta == NET_INIT
 
-def tarea3():#Atencion a la bandera del evento
-    global butok
-    if butok > 0:
-        butok = 0
-        print(f"Presionado")
-
+def tarea3(): #Lectura del sensor cada 2 segundos
+    global cnt3, tval, hval
+    cnt3 += 1
+    if cnt3 == 1000: #Medicion al 1er segundo
+        sen1.measure() 
+    if cnt3 >= 2000: #Lectura al 2do segundo
+        tval = sen1.temperature()
+        hval = sen1.humidity()
+        cnt3 = 0
+        
+def tarea4(): #Enviar mensaje UDP cada 5 segundos
+    global cnt4, udp_sta
+    cnt4 += 1
+    if net_sta == NET_READY: #Si la conexion fue establecida
+        if udp_sta == 0: #Estado para enviar dato UDP
+            try:
+                s = usocket.socket(usocket.AF_INET, usocket.SOCK_DGRAM) #Configura el socket UDP
+                s.setsockopt(usocket.SOL_SOCKET, usocket.SO_BROADCAST, 1)#Envío de paquetes broadcast
+                message = "T:%dC H:%d%% Internal:%d" %(tval, hval,esp32.raw_temperature())
+                bytes_to_send = message.encode("utf-8") #Codifica el mensaje con los datos 
+                s.sendto(bytes_to_send, ('255.255.255.255', 1234)) #Envia mensaje UDP por puerto 1234
+                s.close() #Cierra el puerto
+                print("UDP Enviado\r\n")
+            except:
+                print("Sin conexion a la red")
+            udp_sta = 1
+        elif udp_sta == 1: #Estado de espera para el reenvio de datos
+            if cnt4 > 4999: #Espera de 5 segundos
+                cnt4 = 0
+                udp_sta = 0
+    
+    
     
