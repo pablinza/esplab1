@@ -50,7 +50,7 @@ El ejercicio de este programa muestra como conectar nuestro __ESP32__ a una red 
   <img src="/images/ap04base.png"></img> </p>
   
 Esta variando del ejemplo anterior adiciona al circuito un pulsador conectado al pin __33__(but1), en este caso se utilizara el protocolo MQTT para conectar a un servidor __broker__ de prueba __"test.mosquito.org"__ para publicar en un tópico "esp32/tem" "esp32/hum" y "esp32/but" los valores del sensor DHT11 y estado del pulsador (but1). Adicional se establecerá la suscripción al tópico "esp32/led" para determinar el estado de la luz(led2). 
-Se utilizara la aplicación móvil __IoT On-Off__ para crear una interfaz gráfica que visualice los datos del ESP32.  
+Para crear la interfaz visual o panel de control utilizaremos la aplicación móvil __IoT On-Off__ disponible para iOS y Android en sus tiendas de aplicación oficiales, en el caso de usar una PC podemos instalar node-RED https://nodered.org/docs/getting-started/raspberrypi.  
  <br />
 ### - P05 - Control IO con HTTP mini-servidor WEB [AP05WIFIWEB] ***En Desarrollo**
 <p align="center">
