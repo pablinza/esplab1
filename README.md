@@ -45,12 +45,12 @@ El programa muestra como realizar la lectura de dos entradas analógicas utiliza
 El ejercicio de este programa muestra como conectar nuestro __ESP32__ a una red __Wi-Fi__ con SSID y contraseña conocida, el pin __14__(led2) se activara una vez establecida la conexión para que se proceda con la lectura de temperatura y humedad desde un sensor DHT11 conectado al pin __32__(DIO), este sensor utiliza una variante del protocolo 1-Wire y su implementación sera sencilla gracias a la librería __dht__. El programa emitirá un mensaje con los valores del sensor en intervalos de 5 segundos mediante la difusión(Broadcast) en la red conectada usando el protocolo UDP. Para verificar y recibir el mensaje utilizaremos en el ordenador una aplicación que nos permita monitorizar los datos de la red. Algunas herramientas para escuchar datos UDP puede ser __tcpdump__ o __Packet Sender__ que son gratuitas. Se muestra un vídeo que resume la implementación de este ejercicio -> (https://youtu.be/qvsrqmnNU1bRYT4)
 <br />
  
-### - P04 - Control IO con MQTT y agente Móvil [AP05WIFIMQTT] ***En Desarrollo**
+### - P04 - Control IO con MQTT y Panel Remoto [AP05WIFIMQTT]
 <p align="center">
   <img src="/images/ap04base.png"></img> </p>
   
-Esta variando del ejemplo anterior adiciona al circuito un pulsador conectado al pin __33__(but1), en este caso se utilizara el protocolo MQTT para conectar a un servidor __broker__ de prueba __"test.mosquito.org"__ para publicar en un tópico "esp32/tem" "esp32/hum" y "esp32/but" los valores del sensor DHT11 y estado del pulsador (but1). Adicional se establecerá la suscripción al tópico "esp32/led" para determinar el estado de la luz(led2). 
-Para crear la interfaz visual o panel de control utilizaremos la aplicación móvil __IoT On-Off__ disponible para iOS y Android en sus tiendas de aplicación oficiales, en el caso de usar una PC podemos instalar node-RED https://nodered.org/docs/getting-started/raspberrypi.  
+Con la base del ejemplo anterior se adiciona al circuito un pulsador conectado al pin __33__(but2), en este caso se utilizara el protocolo MQTT para conectar a un servidor local MOSQUITTO (https//mosquitto.org) que corre en una PC. Entonces nuestra placa ESP32 publicara los tópicos __"/esp32/but1"__, __"/esp32/but2"__ para enviar el estado de los pulsadores y se suscribirá al tópico __"/esp32/led3"__ para establecer el estado logico del pin __27__(led3).
+Para crear la interfaz visual o panel de control utilizaremos NODE-RED (https://nodered.org/docs/getting-started/raspberrypi) instalado en una PC. Como alternativa también esta la aplicación móvil __IoT On-Off__ disponible para iOS y Android en sus tiendas de distribución oficial.
  <br />
 ### - P05 - Control IO con HTTP mini-servidor WEB [AP05WIFIWEB] ***En Desarrollo**
 <p align="center">
