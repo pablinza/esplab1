@@ -52,11 +52,19 @@ El ejercicio de este programa muestra como conectar nuestro __ESP32__ a una red 
 Con la base del ejemplo anterior se adiciona al circuito un pulsador conectado al pin __33__(but2), en este caso se utilizara el protocolo MQTT para conectar a un servidor local MOSQUITTO (https//mosquitto.org) que corre en una PC. Entonces nuestra placa ESP32 publicara los tópicos __"/esp32/but1"__, __"/esp32/but2"__ para enviar el estado de los pulsadores y se suscribirá al tópico __"/esp32/led3"__ para establecer el estado logico del pin __27__(led3).
 Para crear la interfaz visual o panel de control utilizaremos NODE-RED (https://nodered.org/docs/getting-started/raspberrypi) instalado en una PC. Como alternativa también esta la aplicación móvil __IoT On-Off__ disponible para iOS y Android en sus tiendas de distribución oficial. Se muestra un vídeo que resume la implementación de este ejercicio -> (https://youtu.be/nbvmDVtxIKE)
  <br />
+ 
 ### - P05 - Control IO con HTTP mini-servidor WEB [AP05WIFIWEB] ***En Desarrollo**
 <p align="center">
   <img src="/images/ap04base.png"></img> </p>
- 
+Este ejercicio mantiene el circuito de la practica anterior para mostrar como implementar el monitoreo y control de puertos digitales del ESP32 mediante un navegador WEB. En resumen se implementara un servidor WEB para atender peticiones de clientes mediante HTTP, el microcontrolador responde a través de una pagina WEB liviana que incluye los elementos necesarios para visualizar y controlar el estado de los pines en el ESP32. 
  <br />
+ 
+### - P06 - Acceso y Programación remota con WEBREPL [AP06WEBREPL] ***En Desarrollo**
+<p align="center">
+  <img src="/images/ap04base.png"></img> </p>
+Esta practica muestra como establecer la conexión remota mediante WIFI y ejecutar las instrucciones de forma directa en el interprete del ESP32 utilizando el WEB+REPL. El objetivo es mostrar como es posible la programación del ESP32 sin necesidad de un cable en caso de un difícil acceso físico al circuito electrónico. 
+<br />
+
 Autor: Pablo Zarate, puedes contactarme a pablinza@me.com / pablinzte@gmail.com.  <br />
 Visita mi Blog  [Blog de Contenidos](https://pablinza.blogspot.com/). <br />
 Visita mi Canal [Blog de Contenidos](http://www.youtube.com/@pablozarate7524). <br />
