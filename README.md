@@ -12,17 +12,31 @@ En el siguiente enlace [--> Click](https://youtu.be/wHSbDzvcbXE) dejo un vídeo 
   <img src="/images/espdevkit.png"></img>
 </p> <br />
 
-Programa base __main.py__ que destella un LED conectado al pin GPIO13.
+Programa de prueba __main.py__ que destella un LED conectado al pin GPIO13.
 
 ```python
-from machine import Pin
-from time import sleep
-led = Pin(13, Pin.OUT) #Pin GPIO13 como salida
+import machine, time
+led = machine.Pin(13, machine.Pin.OUT) #Pin GPIO13 como salida
 while True:
     led.toggle() #Cambio de nivel logico 
-    sleep(1)  #Espera de 1.0 segundos
+    time.sleep(1)  #Espera de 1.0 segundos
 ```
 
+Programa base __main.py__ para concurrencia de llamadas
+```python
+import machine, time
+def loop():		#Bucle principal con periodo de 1ms 
+    tarea1()	#Primera tarea
+    tarea2()	#Segunda tarea
+    tarea3()	#Tercera tarea
+
+timeold = time.ticks_ms() #lectura del contador de tiempo inicial
+while True: #Bucle principal para control de llamadas concurrentes. 
+    timenow = time.ticks_ms() #Inicia el contador tiempo en ms
+    if time.ticks_diff(timenow, timeold) >= 0: #Base de tiempo para 1ms
+        timeold = time.ticks_add(timeold, 1) #Actualiza la variable contador de tiempo
+        loop()
+```
 La referencia rápida para la programación de nuestro ESP32 con Python se encuentra en este sitio [https://docs.micropython.org/en/latest/esp32/quickref.html], se vera en lo posible hacer uso de interrupciones y llamadas con temporizador.
 
 ## Lista de practicas de programación del ESP32
