@@ -1,9 +1,9 @@
-import machine, dht, network, esp32, usocket
+import machine, time, dht, network, esp32, usocket
 led1 = machine.Pin(13, machine.Pin.OUT)	#Salida GPIO13
 led2 = machine.Pin(14, machine.Pin.OUT)	#Salida GPIO14
 sen1 = dht.DHT11(machine.Pin(32)) #Entrada del sensor requiere pull-up 10k
-tickms = machine.Timer(0)	#Configura el Temporizador 0
-tickms.init(period=1, mode=machine.Timer.PERIODIC, callback=lambda t:loop())
+#tickms = machine.Timer(0)	#Configura el Temporizador 0
+#tickms.init(period=1, mode=machine.Timer.PERIODIC, callback=lambda t:loop())
 net = network.WLAN(network.STA_IF) #Crea la interfaz Wi-Fi en modo estacion
 net.active(True) #Activa la intefaz (antena de red)
 NET_INIT = 0 
@@ -32,7 +32,7 @@ def tarea2(): #Controla la conexion a la red WIFI
     global net_sta, cnt2, net
     if net_sta == NET_INIT:#Estado para conectar a la red Wi-Fi
         if not net.isconnected():
-            net.connect("MIWIFI", "xxx1234") #Conecta a la red Wi-Fi
+            net.connect("BLINZAR", "defkor98") #Conecta a la red Wi-Fi
         net_sta = NET_CONN
     elif net_sta == NET_CONN: #Estado para confirmar Conexion Wi-Fi
         if net.isconnected(): #Verifica si esta conectado 
@@ -81,5 +81,10 @@ def tarea4(): #Enviar mensaje UDP cada 5 segundos
                 cnt4 = 0
                 udp_sta = 0
     
-    
+timeold = time.ticks_ms() #lectura del contador de tiempo inicial
+while True: #Bucle principal para control de llamadas concurrentes. 
+    timenow = time.ticks_ms() #Inicia el contador tiempo en ms
+    if time.ticks_diff(timenow, timeold) >= 0: #Base de tiempo para 1ms
+        timeold = time.ticks_add(timeold, 1) #Actualiza la variable contador de tiempo
+        loop()   
     
