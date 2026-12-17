@@ -1,19 +1,20 @@
-from machine import Pin, Timer, PWM, ADC
-tickms = Timer(0)
-tickms.init(period=1, mode=Timer.PERIODIC, callback=lambda t:loop())
-led1 = Pin(13, Pin.OUT)					#Salida GPIO13
-led2 = PWM(Pin(14),freq=500,duty=1023)	#Salida PWM GPIO12
-led3 = PWM(Pin(27),freq=500,duty=1023)	#Salida PWM GPIO14
-but1 = Pin(25, Pin.IN, Pin.PULL_UP) 	#Entrada GPIO25 con Pull-up
+import machine, time
+#from machine import Pin, Timer, PWM, ADC
+#tickms = Timer(0)
+#tickms.init(period=1, mode=Timer.PERIODIC, callback=lambda t:loop())
+led1 = machine.Pin(13, machine.Pin.OUT)					#Salida GPIO13
+led2 = machine.PWM(machine.Pin(14),freq=500,duty=1023)	#Salida PWM GPIO12
+led3 = machine.PWM(machine.Pin(27),freq=500,duty=1023)	#Salida PWM GPIO14
+but1 = machine.Pin(25, machine.Pin.IN, machine.Pin.PULL_UP) 	#Entrada GPIO25 con Pull-up
 butok = 0 #Variable de indicacion (Bandera) de evento 
 def Event1(pin): #Servicio de interrupcion en el pulsador
      global butok
      butok = 1	#Activa bandera del evento
-but1.irq(trigger=Pin.IRQ_FALLING, handler=Event1) #Interrupcion externa
+but1.irq(trigger=machine.Pin.IRQ_FALLING, handler=Event1) #Configura la interrupcion externa
 
-adc1 = ADC(Pin(32),atten=ADC.ATTN_11DB) #Configura entrada CH4 del ADC1
+adc1 = machine.ADC(machine.Pin(32),atten=machine.ADC.ATTN_11DB) #Configura entrada CH4 del ADC1
 adc1.width(10)	#Resolucion 10-bit con entrada atenuada a 11db (28% VDD) 
-adc2 = ADC(Pin(33),atten=ADC.ATTN_11DB) #Configura entrada CH4 del ADC1
+adc2 = machine.ADC(machine.Pin(33),atten=machine.ADC.ATTN_11DB) #Configura entrada CH4 del ADC1
 adc2.width(10)
 cnt1 = cnt2 = 0 		#Inicializa contadores
 adcval1 = adcval2 = 0	#Variables para resultados ADC
@@ -60,5 +61,12 @@ def tarea3():#Atencion a la bandera del evento
     if butok > 0:
         butok = 0
         print(f"Presionado")
+
+timeold = time.ticks_ms() #lectura del contador de tiempo inicial
+while True: #Bucle principal para control de llamadas concurrentes. 
+    timenow = time.ticks_ms() #Inicia el contador tiempo en ms
+    if time.ticks_diff(timenow, timeold) > 0: #Base de tiempo para 1ms
+        timeold = time.ticks_add(timeold, 1) #Actualiza la variable contador de tiempo
+        loop()
 
     
