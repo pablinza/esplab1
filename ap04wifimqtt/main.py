@@ -1,12 +1,12 @@
-import machine, network
+import machine, time, network
 from umqtt.simple import MQTTClient
 led1 = machine.Pin(13, machine.Pin.OUT)	#Salida GPIO13
 led2 = machine.Pin(14, machine.Pin.OUT)	#Salida GPIO14
 led3 = machine.Pin(27, machine.Pin.OUT)	#Salida GPIO27
 but1 = machine.Pin(32, machine.Pin.IN, machine.Pin.PULL_UP) #Entrada But1
 but2 = machine.Pin(33, machine.Pin.IN, machine.Pin.PULL_UP) #Entrada But2
-tickms = machine.Timer(0)	#Configura el Temporizador 0
-tickms.init(period=1, mode=machine.Timer.PERIODIC, callback=lambda t:loop())
+#tickms = machine.Timer(0)	#Configura el Temporizador 0
+#tickms.init(period=1, mode=machine.Timer.PERIODIC, callback=lambda t:loop())
 net = network.WLAN(network.STA_IF) #Crea la interfaz Wi-Fi en modo estacion
 net.active(True) #Activa la intefaz (antena de red)
 NET_INIT = 0 
@@ -16,7 +16,7 @@ NET_DISC = 3
 IOT_INIT = 0
 IOT_READY = 1
 IOT_DISC = 2
-iot_sta = net_sta = udp_sta = but1_sta = but2_sta = 0 #Variables de estado MEF
+iot_sta = net_sta = but1_sta = but2_sta = 0 #Variables de estado MEF
 client = None #Variable cliente para la clase MQTT
 cnt1 = cnt2 = cnt3 = cnt4 = cnt5 = 0 #Inicializa contadores
 but2val = 0 #Estado del pulsador 2
@@ -39,8 +39,8 @@ def tarea1(): #Destello led1 1Hz a 20% del ciclo activo
 def tarea2(): #Controla la conexion a la red WIFI
     global net_sta, cnt2, net
     if net_sta == NET_INIT:#Estado para conectar a la red Wi-Fi
-        if not net.isconnected():net.isconnected():
-			net.connect("MIWIFI", "xxx1234") #Conecta a la red Wi-Fi
+        if not net.isconnected():
+            net.connect("BLINZAR", "defkor98") #Conecta a la red Wi-Fi
         net_sta = NET_CONN
     elif net_sta == NET_CONN: #Estado para confirmar Conexion Wi-Fi
         if net.isconnected(): #Verifica si esta conectado 
@@ -66,7 +66,7 @@ def tarea3(): #Lectura del pulsador but1
             cnt3 += 1
             if cnt3 > 200: #Tiempo requerido 200ms (debounce)
                 cnt3 = 0
-                sendMQTT("/esp32/but1", 1)
+                sendMQTT("/esp32/but1", 1) #Envia valor but1=1
                 but1_sta = 1
         else: cnt3 = 0
     elif but1_sta == 1: #Pulsador Cerrado
@@ -74,7 +74,7 @@ def tarea3(): #Lectura del pulsador but1
             cnt3 += 1;
             if cnt3 > 200: #Tiempo requerido 200ms
                 cnt3 = 0
-                sendMQTT("/esp32/but1", 0)
+                sendMQTT("/esp32/but1", 0) #Envia balor but1=0
                 but1_sta = 0
         else: cnt3 = 0
             
@@ -88,7 +88,7 @@ def tarea4(): #Lectura del pulsador but2
                 cnt4 = 0
                 if but2val == 0: but2val = 1
                 else: but2val = 0
-                sendMQTT("/esp32/but2", but2val)
+                sendMQTT("/esp32/but2", but2val) #Envia valor but2
                 but2_sta = 1
         else: cnt4 = 0
     elif but2_sta == 1: #Pulsador Cerrado
@@ -143,3 +143,9 @@ def recvMQTT(topic, msg):
     if value == 0: led3.off()
     if value == 1: led3.on()
     
+timeold = time.ticks_ms() #lectura del contador de tiempo inicial
+while True: #Bucle principal para control de llamadas concurrentes. 
+    timenow = time.ticks_ms() #Inicia el contador tiempo en ms
+    if time.ticks_diff(timenow, timeold) >= 0: #Base de tiempo para 1ms
+        timeold = time.ticks_add(timeold, 1) #Actualiza la variable contador de tiempo
+        loop()
