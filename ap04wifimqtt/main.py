@@ -125,7 +125,7 @@ def tarea5(): #Establece conectividad MQTT Send/Recv
             cnt5 = 0
     elif iot_sta == IOT_DISC: #Tiempo de espera para reconectar MQTT
         cnt5 = cnt5 + 1
-        if cnt2 > 9999:
+        if cnt5 > 9999:
                 cnt5 = 0
                 iot_sta == IOT_INIT
                 
