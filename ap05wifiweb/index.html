@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ESP32 WEB Control</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 40px;
+        }
+        .box {
+            display: inline-block;
+            min-width: 90px;
+            padding: 15px 30px;
+            margin-top: 8px;
+            color: #ffffff;
+            font-weight: bold;
+            border-radius: 8px;
+            background-color: #6c757d;
+            transition: background-color 0.2s ease;
+        }
+    </style>
+</head>
+<body>
+    <h2>Control WEB ESP32</h2>
+    <label style="font-size: 20px; cursor: pointer;">
+        <input type="checkbox" __CHECKED_ATTR__ onchange="toggleLed(this)" style="transform: scale(1.8)">
+        LED3
+    </label>
+
+    <div style="margin-top: 25px;">BUT1:</div>
+    <div id="btn1Box" class="box" style="background-color: __BTN1_COLOR__;">__BTN1_TEXT__</div>
+
+    <div style="margin-top: 15px;">BUT2:</div>
+    <div id="btn2Box" class="box" style="background-color: __BTN2_COLOR__;">__BTN2_TEXT__</div>
+
+    <script> //Implementacion de codigo javascript
+        function toggleLed(el) //Funcion para el cambio de estado checkbox 
+        { 
+            const estado = el.checked ? "ON" : "OFF"; //Determina el estado ON/OFF
+            fetch("/?led=" + estado, { cache: "no-store" }) //Envia al servidor estado del LED
+                .catch(err => console.error("Error LED3:", err));
+        }
+
+        function updateBut(id, estado) //Funcion para los indicadores del Pulsador BUT1 y BUT2
+        {
+            const box = document.getElementById(id); //Recupera el indentificador btn1Box o bnt2Box
+            if (!box) return; //Finaliza que no corresponde
+            if (estado == "1")	//Verifica variable de estado del Pulsador 
+            {
+                box.innerText = "ON";
+                box.style.backgroundColor = "#28a745"; //Color ON
+            } 
+            else 
+            {
+                box.innerText = "OFF";
+                box.style.backgroundColor = "#6c757d"; //Color OFF
+            }
+        }
+	    if (location.protocol !== "file:") //Verifica si la pagina se abrio como archivo local
+	    {
+            setInterval(function()	//Define un funcion que se repetira cada 2 segundos 
+            {
+                fetch("/estado_btn", { cache: "no-store" }) //Pide al servidor estado de los pulsadores
+                    .then(response => response.text())	//Convierte la respuesta del servidor a texto
+                    .then(data => {	//Procesa el texto recibido
+                        const parts = data.trim().split(","); //Sepera los datos divido por comas
+                        if (parts.length >= 2) {	//Verifica al menos dos datos separados
+                            updateBut("btn1Box", parts[0].trim());	//Asigna el estado de But1 al identificador btn1Box
+                            updateBut("btn2Box", parts[1].trim());	//Asigna el estado de But1 al identificador btn1Box
+                        }
+                    })
+                    .catch(() => {}); //Ignora el error en caso de falla en la peticion
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
