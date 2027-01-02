@@ -67,10 +67,10 @@ Con la base del ejemplo anterior se adiciona al circuito un pulsador conectado a
 Para crear la interfaz visual o panel de control utilizaremos NODE-RED (https://nodered.org/docs/getting-started/raspberrypi) instalado en una PC. Como alternativa también esta la aplicación móvil __IoT On-Off__ disponible para iOS y Android en sus tiendas de distribución oficial. Se muestra un vídeo que resume la implementación de este ejercicio -> (https://youtu.be/nbvmDVtxIKE)
  <br />
  
-### - P05 - Control IO con HTTP mini-servidor WEB [AP05WIFIWEB] ***En Desarrollo**
+### - P05 - Control IO con HTTP mini-servidor WEB [AP05WIFIWEB]
 <p align="center">
   <img src="/images/ap04base.png"></img> </p>
-Este ejercicio mantiene el circuito de la practica anterior para mostrar como implementar el monitoreo y control de puertos digitales del ESP32 mediante un navegador WEB. En resumen se implementara un servidor WEB para atender peticiones de clientes mediante HTTP, el microcontrolador responde a través de una pagina WEB liviana que incluye los elementos necesarios para visualizar y controlar el estado de los pines en el ESP32. 
+Este ejercicio mantiene el circuito de la practica anterior para mostrar como implementar el monitoreo y control de puertos digitales del ESP32 mediante un navegador WEB. En resumen se implementara un servidor WEB para atender peticiones de clientes mediante HTTP, el microcontrolador responde a través de una pagina WEB liviana que incluye los elementos necesarios para visualizar y controlar el estado de los pines en el ESP32. Se muestra un vídeo que resume la implementación de la practica -> (https://youtu.be/EcvfRwDfDVw)
  <br />
  
 ### - P06 - Acceso y Programación remota con WEBREPL [AP06WEBREPL] ***En Desarrollo**
